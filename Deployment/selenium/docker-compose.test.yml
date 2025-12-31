@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  selenium-hub:
+    image: selenium/hub:4.15.0
+    container_name: selenium-hub
+    ports:
+      - "4444:4444"
+    environment:
+      - GRID_MAX_SESSION=16
+      - GRID_BROWSER_TIMEOUT=300
+      - GRID_TIMEOUT=300
+
+  selenium-chrome:
+    image: selenium/node-chrome:4.15.0
+    container_name: selenium-chrome
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - HUB_HOST=selenium-hub
+      - HUB_PORT=4444
+      - NODE_MAX_INSTANCES=4
+      - NODE_MAX_SESSION=4
+
+  selenium-firefox:
+    image: selenium/node-firefox:4.15.0
+    container_name: selenium-firefox
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - HUB_HOST=selenium-hub
+      - HUB_PORT=4444
+      - NODE_MAX_INSTANCES=4
+      - NODE_MAX_SESSION=4
+
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    container_name: selenium-test-runner
+    depends_on:
+      - selenium-hub
+      - selenium-chrome
+      - selenium-firefox
+    environment:
+      - SELENIUM_HUB_URL=http://selenium-hub:4444
+      - BASE_URL=http://frontend:80
+      - API_URL=http://backend:8080
+    volumes:
+      - ./tests:/tests
+      - ./reports:/reports
+    networks:
+      - selenium-network
+
+networks:
+  selenium-network:
+    external: true
+    name: wearhouse-network
+

@@ -1,0 +1,127 @@
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE Files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.iml
+
+# Backend - Maven
+backend/target/
+backend/.mvn/timing.properties
+backend/pom.xml.tag
+backend/pom.xml.releaseBackup
+backend/pom.xml.versionsBackup
+backend/pom.xml.next
+backend/release.properties
+backend/dependency-reduced-pom.xml
+backend/buildNumber.properties
+
+# Backend - Java
+backend/*.class
+backend/*.log
+backend/*.jar
+backend/*.war
+backend/*.ear
+backend/*.nar
+backend/hs_err_pid*
+backend/replay_pid*
+
+# Backend - Uploads (user uploaded files)
+backend/uploads/
+!backend/uploads/.gitkeep
+
+# Backend - Node modules (if any)
+backend/node_modules/
+backend/package-lock.json
+
+# Frontend - Node
+frontend/node_modules/
+frontend/package-lock.json
+frontend/.pnp
+frontend/.pnp.js
+
+# Frontend - Build
+frontend/build/
+frontend/dist/
+frontend/.cache/
+
+# Frontend - Environment variables
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Frontend - Testing
+frontend/coverage/
+frontend/.nyc_output
+
+# Frontend - Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/lerna-debug.log*
+
+# Frontend - IDE
+frontend/.eslintcache
+frontend/.vscode/
+frontend/.idea/
+
+# General
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and credentials
+.env
+.env.local
+.env.*.local
+secrets/
+credentials/
+*.pem
+*.key
+*.cert
+
+# Terraform
+Deployment/terraform/.terraform/
+Deployment/terraform/*.tfstate
+Deployment/terraform/*.tfstate.*
+Deployment/terraform/.terraform.lock.hcl
+Deployment/terraform/*.tfvars
+!Deployment/terraform/*.tfvars.example
+Deployment/terraform/override.tf
+Deployment/terraform/override.tf.json
+Deployment/terraform/*_override.tf
+Deployment/terraform/*_override.tf.json
+
+# Docker
+Deployment/docker/.env
+Deployment/docker-compose.override.yml
+
+# CI/CD
+Deployment/jenkins/workspace/
+Deployment/selenium/reports/
+Deployment/selenium/screenshots/
+

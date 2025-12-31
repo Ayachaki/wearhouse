@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /tests
+
+# Install dependencies
+RUN pip install --no-cache-dir \
+    selenium==4.15.0 \
+    pytest==7.4.3 \
+    pytest-html==4.1.1 \
+    webdriver-manager==4.0.1
+
+# Copy test files
+COPY tests/ ./tests/
+COPY pytest.ini .
+
+# Run tests
+CMD ["pytest", "tests/", "--html=reports/report.html", "--self-contained-html"]
+

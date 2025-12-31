@@ -1,0 +1,71 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+README.md
+DEPLOYMENT.md
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+.pnp
+.pnp.js
+
+# Build outputs
+build
+dist
+target
+*.jar
+*.war
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose*.yml
+Dockerfile*
+
+# Terraform
+terraform/
+*.tfstate
+*.tfstate.*
+.terraform
+.terraform.lock.hcl
+
+# CI/CD
+jenkins/
+selenium/
+sonarqube/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Uploads
+uploads/
+backend/uploads/
+
+# Test files
+coverage/
+.nyc_output
+*.test.js
+*.spec.js
+

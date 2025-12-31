@@ -1,0 +1,14 @@
+aws_region         = "us-east-1"
+project_name       = "wearhouse"
+environment        = "production"
+db_name            = "wearhouse"
+db_username        = "admin"
+db_password        = "CHANGE_THIS_PASSWORD"
+db_instance_class  = "db.t3.small"
+instance_type      = "t3.medium"
+key_pair_name      = "your-aws-key-pair-name"
+jwt_secret         = "CHANGE_THIS_JWT_SECRET"
+min_size           = 2
+max_size           = 4
+desired_capacity   = 2
+
